@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCMC Market Scout: Strategic Plan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F9FAFB; /* Cool Gray 50 */
+            color: #374151; /* Gray 700 */
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            max-height: 300px;
+            margin: 0 auto;
+        }
+
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #059669; /* Emerald 600 */
+            color: #059669;
+            font-weight: 700;
+        }
+        
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #6B7280;
+            font-weight: 500;
+        }
+        .tab-inactive:hover {
+            color: #059669;
+            border-bottom: 3px solid #D1FAE5;
+        }
+
+        .check-item.completed {
+            text-decoration: line-through;
+            color: #9CA3AF;
+        }
+        
+        /* Smooth transitions */
+        .transition-all-300 {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+    
+    <!-- Chosen Palette: Warm Professional -> Emerald Green (Growth/Vietnam), Slate Gray (Business), Amber (Highlight) -->
+    <!-- Application Structure Plan: 
+         1. Header: Mission Statement & Pre-trip checklist urgency.
+         2. Dashboard: Data visualization of effort allocation (Retail vs Youth vs B2B).
+         3. Itinerary: Tabbed interface for Day 1-3. Tasks distributed logically (Geographic/Contextual).
+         4. Targets: Grid layout for "Must-Visit" brands with specific observation notes.
+         5. Research Toolkit: Interactive checklists for the "Retail" and "Youth" questions.
+         6. Hypothesis Lab: Interactive sliders to record initial vs final impressions of market fit.
+    -->
+    <!-- Visualization & Content Choices:
+         - Time Allocation (Doughnut Chart): Shows balance of trip activities.
+         - Target Demographics (Bar Chart): Shows the age groups to focus on.
+         - Interactive Checklists: For the "Pre-trip" and "Field Research" questions to make them actionable.
+         - Sliders: For the Hypothesis section to allow user engagement with abstract concepts.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar / Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-600 text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-map-location-dot text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900 tracking-tight">越南胡志明市考察計畫</h1>
+                    <p class="text-xs text-gray-500 font-medium">12/17 (三) - 12/19 (五) | 第一郡 (District 1)</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="flex flex-col items-end">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded">核心任務</span>
+                    <span class="text-xs text-gray-500 mt-1">零售現況 & 年輕人行為</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+
+        <!-- Section 1: Pre-Departure & Mission Overview -->
+        <section class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 md:p-8">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Left: Pre-Departure Checklist -->
+                    <div class="w-full md:w-1/3 space-y-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-plane-departure text-emerald-600"></i>
+                            <h2 class="text-lg font-bold text-gray-900">出發前準備 (Pre-Departure)</h2>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-md">
+                            <p class="text-sm text-amber-800 font-bold"><i class="fa-solid fa-exclamation-triangle mr-1"></i> 重要提醒：務必紙本列印 E-visa</p>
+                        </div>
+                        <ul class="space-y-3" id="pre-departure-list">
+                            <!-- JS will populate -->
+                        </ul>
+                    </div>
+
+                    <!-- Right: Mission Dashboard & Charts -->
+                    <div class="w-full md:w-2/3 border-t md:border-t-0 md:border-l border-gray-100 md:pl-8 pt-6 md:pt-0">
+                        <div class="mb-4">
+                            <h2 class="text-lg font-bold text-gray-900 mb-2">任務分配概覽 (Mission Focus)</h2>
+                            <p class="text-sm text-gray-600">本計畫將 3 天的時間資源配置如下，以確保兼顧B2B訪談與C2C市場觀察。</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Chart 1: Time Allocation -->
+                            <div class="flex flex-col items-center">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">時間精力分配</h3>
+                                <div class="chart-container">
+                                    <canvas id="timeAllocationChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart 2: Target Demographics -->
+                            <div class="flex flex-col items-center">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">觀察目標佔比 (預估)</h3>
+                                <div class="chart-container">
+                                    <canvas id="demographicsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Itinerary (The Core) -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-900">行程規劃 (Itinerary)</h2>
+                <div class="text-sm text-gray-500"><i class="fa-regular fa-clock mr-1"></i> 12/17 - 12/19</div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex border-b border-gray-200 mb-6 overflow-x-auto">
+                <button onclick="switchDay('day1')" id="tab-day1" class="tab-active px-6 py-3 text-sm focus:outline-none whitespace-nowrap transition-colors">Day 1: 12/17 (三)</button>
+                <button onclick="switchDay('day2')" id="tab-day2" class="tab-inactive px-6 py-3 text-sm focus:outline-none whitespace-nowrap transition-colors">Day 2: 12/18 (四)</button>
+                <button onclick="switchDay('day3')" id="tab-day3" class="tab-inactive px-6 py-3 text-sm focus:outline-none whitespace-nowrap transition-colors">Day 3: 12/19 (五)</button>
+            </div>
+
+            <!-- Content Container -->
+            <div id="itinerary-content" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 min-h-[400px]">
+                <!-- Day 1 Content (Default) -->
+                <div id="day1-view" class="space-y-6 animate-fade-in">
+                    <!-- Day Header -->
+                    <div class="bg-emerald-50 rounded-lg p-4 border border-emerald-100 flex items-start gap-4">
+                        <div class="bg-emerald-100 p-2 rounded-full text-emerald-600 mt-1">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-emerald-900">Day 1 重點：落地與市場初探</h3>
+                            <p class="text-sm text-emerald-700 mt-1">主要任務：建立基礎環境 (App/Sim)、入住第一郡、晚間進行第一次「指標性餐飲」考察。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Items -->
+                    <div class="space-y-0 relative border-l-2 border-gray-200 ml-3 md:ml-6" id="day1-timeline">
+                        <!-- JS Generated -->
+                    </div>
+                </div>
+
+                <!-- Day 2 Content (Hidden) -->
+                <div id="day2-view" class="hidden space-y-6">
+                    <div class="bg-blue-50 rounded-lg p-4 border border-blue-100 flex items-start gap-4">
+                        <div class="bg-blue-100 p-2 rounded-full text-blue-600 mt-1">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-blue-900">Day 2 重點：商務拜訪與媒體考察</h3>
+                            <p class="text-sm text-blue-700 mt-1">主要任務：拜訪當地行銷公司、直播基地、商貿協會。驗證「年輕人媒體習慣」與「KOL/KOC 生態」。</p>
+                        </div>
+                    </div>
+                    <div class="space-y-0 relative border-l-2 border-gray-200 ml-3 md:ml-6" id="day2-timeline">
+                        <!-- JS Generated -->
+                    </div>
+                </div>
+
+                <!-- Day 3 Content (Hidden) -->
+                <div id="day3-view" class="hidden space-y-6">
+                    <div class="bg-purple-50 rounded-lg p-4 border border-purple-100 flex items-start gap-4">
+                        <div class="bg-purple-100 p-2 rounded-full text-purple-600 mt-1">
+                            <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-purple-900">Day 3 重點：品牌深掘與假設驗證</h3>
+                            <p class="text-sm text-purple-700 mt-1">主要任務：深度考察 Marou, Rusty Lab 等指標品牌，完成 D2C 與產品定位的假設驗證。</p>
+                        </div>
+                    </div>
+                    <div class="space-y-0 relative border-l-2 border-gray-200 ml-3 md:ml-6" id="day3-timeline">
+                        <!-- JS Generated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Priority Brands (Grid) -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-900">實地考察指標 (Priority Brands)</h2>
+                <p class="text-sm text-gray-500">安田先生特別指定，代表越南市場「新標準」的品牌。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Brand Cards -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all-300 overflow-hidden group">
+                    <div class="h-2 bg-gray-800"></div> <!-- Pizza 4P's Color -->
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-lg">Pizza 4P's</h3>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">餐飲服務</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">日本人創立的知名披薩店。</p>
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-700 uppercase">觀察重點:</div>
+                            <ul class="text-sm text-gray-600 list-disc list-outside pl-4 space-y-1">
+                                <li>極致的服務流程 (Service Flow)</li>
+                                <li>客群樣貌 (當地富裕層 vs 外國人)</li>
+                                <li>菜單定價策略</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all-300 overflow-hidden group">
+                    <div class="h-2 bg-yellow-600"></div> <!-- Marou Color -->
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-lg">Marou Chocolate</h3>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">頂級零售</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">法國人創立，越南可可頂級品牌。</p>
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-700 uppercase">觀察重點:</div>
+                            <ul class="text-sm text-gray-600 list-disc list-outside pl-4 space-y-1">
+                                <li>包裝設計 (Visual Identity)</li>
+                                <li>高單價商品的陳列方式</li>
+                                <li>店內體驗氛圍</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all-300 overflow-hidden group">
+                    <div class="h-2 bg-emerald-500"></div> <!-- Cocoon Color -->
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-lg">Cocoon / Rusty Lab</h3>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">美妝/生活</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">結合傳統美容法與現代設計。</p>
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-700 uppercase">觀察重點:</div>
+                            <ul class="text-sm text-gray-600 list-disc list-outside pl-4 space-y-1">
+                                <li>傳統成分的現代化包裝</li>
+                                <li>Storytelling (品牌故事)</li>
+                                <li>年輕族群的接受度</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all-300 overflow-hidden group">
+                    <div class="h-2 bg-green-400"></div> <!-- Vegan Color -->
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-lg">Vegan Buffet</h3>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">飲食趨勢</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">觀察當地素食熱潮。</p>
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-700 uppercase">觀察重點:</div>
+                            <ul class="text-sm text-gray-600 list-disc list-outside pl-4 space-y-1">
+                                <li>商業模式 (Cost Performance)</li>
+                                <li>宗教因素 vs 健康因素</li>
+                                <li>顧客年齡層</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Research Toolkit (Split Layout) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left: Retail Research Checklist -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                    <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900">A. 實地零售調查清單</h3>
+                </div>
+                <div class="space-y-4" id="retail-checklist">
+                    <!-- JS Generated -->
+                </div>
+            </div>
+
+            <!-- Right: Youth Interview Guide -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                    <div class="bg-pink-100 p-2 rounded-lg text-pink-600">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900">B. 年輕人行為訪談提綱</h3>
+                </div>
+                <div class="space-y-3">
+                    <p class="text-xs text-gray-500 mb-2">使用 Tandem/HelloTalk 或路人搭訕時的切入點。</p>
+                    
+                    <div class="border rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                        <div class="text-sm font-bold text-gray-800 mb-1">📱 TikTok 使用習慣</div>
+                        <div class="text-sm text-gray-600">「你在什麼時候看 TikTok？會在 TikTok Shop 買東西嗎？還是只看不買？」</div>
+                    </div>
+                    
+                    <div class="border rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                        <div class="text-sm font-bold text-gray-800 mb-1">💬 Zalo vs Line</div>
+                        <div class="text-sm text-gray-600">「Zalo 有哪些主要功能？你會加品牌的 Zalo 官方帳號嗎？」</div>
+                    </div>
+
+                    <div class="border rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                        <div class="text-sm font-bold text-gray-800 mb-1">🛒 網購偏好</div>
+                        <div class="text-sm text-gray-600">「喜歡 Shopee 還是 Lazada？比較相信大網紅 (KOL) 還是素人評價 (KOC)？」</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Hypothesis Validation Lab -->
+        <section class="bg-slate-50 rounded-xl border border-slate-200 p-6 md:p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">市場驗證實驗室 (Hypothesis Lab)</h2>
+                <p class="text-sm text-slate-500">心中帶著這些問題，並在旅程結束時調整你的觀察結果。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Hypothesis 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-gray-900 mb-2">假說 1：D2C 時機點</h3>
+                    <p class="text-sm text-gray-600 mb-4 bg-slate-50 p-3 rounded">
+                        <span class="font-semibold text-slate-700">安田：</span>太早 (早10年) <br>
+                        <span class="font-semibold text-slate-700">楊：</span>早但發展快 (早5年)
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-xs font-bold text-gray-400">
+                            <span>Too Early</span>
+                            <span>Ready Now</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="30" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" id="slider-d2c">
+                        <p class="text-center text-sm font-medium text-emerald-700" id="val-d2c">當前觀察：基礎建設發展中</p>
+                        <div class="text-xs text-gray-500 mt-2">
+                            <i class="fa-solid fa-circle-info mr-1"></i> 檢查重點：MRT 便利性、電子發票普及度、物流速度。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hypothesis 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-gray-900 mb-2">假說 2：日本產品缺口</h3>
+                    <p class="text-sm text-gray-600 mb-4 bg-slate-50 p-3 rounded">
+                        目標：Made in Japan + 合理價格 + 時髦設計。<br>
+                        客群：自尊心高、準富裕層。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-xs font-bold text-gray-400">
+                            <span>No Demand</span>
+                            <span>Huge Gap</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" id="slider-product">
+                        <p class="text-center text-sm font-medium text-emerald-700" id="val-product">當前觀察：需進一步驗證</p>
+                        <div class="text-xs text-gray-500 mt-2">
+                            <i class="fa-solid fa-circle-info mr-1"></i> 檢查重點：市面上的競品價格、包裝質感對比。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 mt-8 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm mb-2">Ho Chi Minh City Strategic Research Trip</p>
+            <p class="text-xs">Designed for Efficiency & Insight Collection</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data & State ---
+        const preDepartureItems = [
+            { text: "列印紙本 E-visa (極重要！)", urgent: true, checked: false },
+            { text: "安裝 Grab (交通)", urgent: false, checked: false },
+            { text: "安裝 Zalo (通訊)", urgent: false, checked: false },
+            { text: "安裝 Tandem/HelloTalk (語言交換/訪談)", urgent: false, checked: false },
+            { text: "準備名片 (中/英/越)", urgent: false, checked: false }
+        ];
+
+        const retailChecklistItems = [
+            { text: "店鋪型態 (實體店流行趨勢)", note: "Mall vs Street", checked: false },
+            { text: "商品構成 (在地 vs 進口)", note: "Origin check", checked: false },
+            { text: "熱銷觀察 (黃金陳列位)", note: "Eye-level products", checked: false },
+            { text: "價格帶紀錄 (Price Range)", note: "Min-Max", checked: false },
+            { text: "客群年齡層分佈", note: "GenZ / Millennial", checked: false }
+        ];
+
+        const itineraryData = {
+            day1: [
+                { time: "10:30", title: "抵達胡志明市 (SGN)", desc: "入境手續、購買 SIM 卡、換匯。", type: "logistics" },
+                { time: "12:00", title: "前往市區 & Check-in", desc: "移動至第一郡飯店。使用 Grab 體驗交通。", type: "logistics" },
+                { time: "14:00", title: "市區街道步行考察", desc: "第一郡周邊隨機店鋪觀察 (Retail Research Step A)。觀察路人穿著與手持飲料。", type: "research" },
+                { time: "18:30", title: "晚餐：Pizza 4P's (重點考察)", desc: "地點：Ben Thanh 或 Le Thanh Ton 分店。觀察服務流程、客群結構、菜單設計。", type: "key-visit" }
+            ],
+            day2: [
+                { time: "09:30", title: "拜訪：當地行銷公司/東協商貿會", desc: "請教當地市場概況與媒體生態。", type: "meeting" },
+                { time: "11:00", title: "考察：直播基地 (Live Streaming Base)", desc: "觀察硬體設備、直播主風格、後台運作。", type: "meeting" },
+                { time: "12:30", title: "午餐：Vegan Buffet", desc: "觀察素食商業模式與客群。", type: "research" },
+                { time: "14:30", title: "拜訪：當地企業 (2間)", desc: "了解在地經營痛點。", type: "meeting" },
+                { time: "19:00", title: "夜間考察：阮惠街步行區", desc: "觀察年輕人聚集活動、TikTok 拍攝情形、搭訕訪談 (Youth Behavior)。", type: "research" }
+            ],
+            day3: [
+                { time: "10:00", title: "品牌深掘：Marou Chocolate", desc: "觀察頂級伴手禮的定價與包裝。", type: "key-visit" },
+                { time: "11:30", title: "品牌深掘：Cocoon / Rusty Lab", desc: "尋找美妝/生活用品店，觀察本土品牌崛起現狀。", type: "key-visit" },
+                { time: "14:00", title: "競品價格調查", desc: "前往百貨 (如 Takashimaya) 對比日系商品與當地商品的價差。", type: "research" },
+                { time: "16:00", title: "訪談整理 & 假說驗證", desc: "找咖啡廳整理筆記，填寫假說驗證表。", type: "analysis" },
+                { time: "18:00", title: "晚餐 & 返程準備", desc: "自由安排，準備前往機場。", type: "logistics" }
+            ]
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPreDeparture();
+            renderCharts();
+            renderTimeline('day1'); // Default render
+            renderRetailChecklist();
+            initSliders();
+        });
+
+        // --- Rendering Functions ---
+
+        function renderPreDeparture() {
+            const list = document.getElementById('pre-departure-list');
+            list.innerHTML = preDepartureItems.map((item, index) => `
+                <li class="flex items-start gap-3 cursor-pointer group" onclick="togglePreDeparture(${index})">
+                    <div class="mt-1 w-5 h-5 flex items-center justify-center border-2 ${item.checked ? 'bg-emerald-500 border-emerald-500' : (item.urgent ? 'border-amber-500' : 'border-gray-300')} rounded transition-colors">
+                        ${item.checked ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+                    </div>
+                    <span class="${item.checked ? 'line-through text-gray-400' : 'text-gray-700'} ${item.urgent && !item.checked ? 'font-bold text-amber-700' : ''} text-sm group-hover:text-emerald-600 transition-colors">
+                        ${item.text}
+                    </span>
+                </li>
+            `).join('');
+        }
+
+        function togglePreDeparture(index) {
+            preDepartureItems[index].checked = !preDepartureItems[index].checked;
+            renderPreDeparture();
+        }
+
+        function renderRetailChecklist() {
+            const list = document.getElementById('retail-checklist');
+            list.innerHTML = retailChecklistItems.map((item, index) => `
+                <div class="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors ${item.checked ? 'bg-gray-50' : ''}" onclick="toggleRetail(${index})">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 border-2 ${item.checked ? 'bg-indigo-500 border-indigo-500' : 'border-gray-300'} rounded-full flex items-center justify-center">
+                            ${item.checked ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium ${item.checked ? 'line-through text-gray-400' : 'text-gray-800'}">${item.text}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded">${item.note}</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleRetail(index) {
+            retailChecklistItems[index].checked = !retailChecklistItems[index].checked;
+            renderRetailChecklist();
+        }
+
+        function renderTimeline(day) {
+            const container = document.getElementById(`${day}-timeline`);
+            const items = itineraryData[day];
+            
+            if(!container) return; // Guard clause
+
+            container.innerHTML = items.map((item, index) => {
+                let iconColor = "bg-gray-200 text-gray-500";
+                let borderColor = "border-gray-200";
+                let icon = "fa-circle";
+
+                // Style based on type
+                if (item.type === 'key-visit') { iconColor = "bg-rose-100 text-rose-600"; borderColor = "border-rose-200"; icon = "fa-star"; }
+                if (item.type === 'meeting') { iconColor = "bg-blue-100 text-blue-600"; borderColor = "border-blue-200"; icon = "fa-handshake"; }
+                if (item.type === 'research') { iconColor = "bg-emerald-100 text-emerald-600"; borderColor = "border-emerald-200"; icon = "fa-eye"; }
+                if (item.type === 'logistics') { iconColor = "bg-gray-100 text-gray-600"; borderColor = "border-gray-200"; icon = "fa-plane"; }
+                if (item.type === 'analysis') { iconColor = "bg-purple-100 text-purple-600"; borderColor = "border-purple-200"; icon = "fa-pen-to-square"; }
+
+                return `
+                <div class="mb-8 ml-6 relative group">
+                    <span class="absolute flex items-center justify-center w-8 h-8 rounded-full -left-10 ring-4 ring-white ${iconColor}">
+                        <i class="fa-solid ${icon} text-sm"></i>
+                    </span>
+                    <div class="bg-white p-4 rounded-lg border ${borderColor} shadow-sm hover:shadow-md transition-all duration-200">
+                        <time class="mb-1 text-xs font-bold text-gray-400 uppercase tracking-wide">${item.time}</time>
+                        <h3 class="text-base font-bold text-gray-900">${item.title}</h3>
+                        <p class="text-sm text-gray-600 mt-1">${item.desc}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function switchDay(dayId) {
+            // Hide all content
+            ['day1', 'day2', 'day3'].forEach(d => {
+                document.getElementById(`${d}-view`).classList.add('hidden');
+                const tab = document.getElementById(`tab-${d}`);
+                tab.classList.remove('tab-active');
+                tab.classList.add('tab-inactive');
+            });
+
+            // Show selected
+            document.getElementById(`${dayId}-view`).classList.remove('hidden');
+            const activeTab = document.getElementById(`tab-${dayId}`);
+            activeTab.classList.remove('tab-inactive');
+            activeTab.classList.add('tab-active');
+
+            // Render Timeline (if not already done, though we do it on load for Day 1. Good to ensure updates)
+            renderTimeline(dayId);
+        }
+
+        function initSliders() {
+            const d2cSlider = document.getElementById('slider-d2c');
+            const d2cVal = document.getElementById('val-d2c');
+            const prodSlider = document.getElementById('slider-product');
+            const prodVal = document.getElementById('val-product');
+
+            d2cSlider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if(val < 30) d2cVal.textContent = "評估：過早 (Too Early)";
+                else if(val < 70) d2cVal.textContent = "評估：發展中 (Growing Fast)";
+                else d2cVal.textContent = "評估：時機成熟 (Ready)";
+            });
+
+            prodSlider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if(val < 30) prodVal.textContent = "評估：無明顯缺口";
+                else if(val < 70) prodVal.textContent = "評估：有潛力但需教育市場";
+                else prodVal.textContent = "評估：巨大缺口 (Opportunity)";
+            });
+        }
+
+        // --- Charts ---
+        function renderCharts() {
+            Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
+            
+            // 1. Time Allocation Donut
+            const ctx1 = document.getElementById('timeAllocationChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['實地零售考察 (Retail)', '商務/專家訪談 (B2B)', '消費者訪談 (Youth)', '交通與行政 (Logistics)'],
+                    datasets: [{
+                        data: [35, 30, 20, 15],
+                        backgroundColor: ['#10B981', '#3B82F6', '#EC4899', '#9CA3AF'], // Emerald, Blue, Pink, Gray
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // 2. Demographics Bar
+            const ctx2 = document.getElementById('demographicsChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Gen Z (18-25)', 'Millennials (26-35)', 'Gen X (36-50)', 'Others'],
+                    datasets: [{
+                        label: '觀察重點權重',
+                        data: [60, 30, 5, 5],
+                        backgroundColor: ['#EC4899', '#6366F1', '#CBD5E1', '#E2E8F0'], // Pink (Focus), Indigo, Slate
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
